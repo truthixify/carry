@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>pendingDecisions</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key><string>lld</string>
+      <key>zero</key><string>لا قرارات معلّقة</string>
+      <key>one</key><string>قرار واحد معلّق</string>
+      <key>two</key><string>قراران معلّقان</string>
+      <key>few</key><string>%lld قرارات معلّقة</string>
+      <key>many</key><string>%lld قرارًا معلّقًا</string>
+      <key>other</key><string>%lld قرار معلّق</string>
+    </dict>
+  </dict>
+  <key>strokeCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key><string>lld</string>
+      <key>zero</key><string>لا خطوط</string>
+      <key>one</key><string>خط واحد</string>
+      <key>two</key><string>خطّان</string>
+      <key>few</key><string>%lld خطوط</string>
+      <key>many</key><string>%lld خطًا</string>
+      <key>other</key><string>%lld خط</string>
+    </dict>
+  </dict>
+</dict></plist>

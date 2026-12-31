@@ -1,0 +1,107 @@
+name: Carry
+options:
+  minimumXcodeGenVersion: 2.44.1
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CURRENT_PROJECT_VERSION: 99
+    MARKETING_VERSION: "0.2"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: YES
+    SUPPORTS_MACCATALYST: NO
+    CARRY_ORIGIN: ""
+  configs:
+    Debug:
+      CARRY_SUFFIX: .dev
+      CARRY_SCHEME: carrynotes-dev
+    Release:
+      CARRY_SUFFIX: ""
+      CARRY_SCHEME: carrynotes
+targets:
+  Carry:
+    platform: iOS
+    type: application
+    sources:
+      - Carry
+      - path: ../lib/carry/tool-math.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-kinds.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-runtime.cjs
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace$(CARRY_SUFFIX)
+        INFOPLIST_FILE: Carry/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_CFBundleDisplayName: Carry
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+  CarryTests:
+    platform: iOS
+    type: bundle.unit-test
+    sources:
+      - CarryTests
+      - path: ../lib/carry/tool-math.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-kinds.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-runtime.cjs
+        buildPhase: resources
+      - path: ../contracts/v1/tools.json
+        buildPhase: resources
+      - path: ../contracts/v1/mixed.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace.tests
+    dependencies:
+      - target: Carry
+  CarryUITests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [CarryUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace.uitests
+        TEST_TARGET_NAME: Carry
+    dependencies:
+      - target: Carry
+  CarryHandoffTests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [CarryHandoffTests, CarryUITests/ReachControl.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace.handoff
+        TEST_TARGET_NAME: Carry
+    dependencies:
+      - target: Carry
+schemes:
+  Handoff:
+    build:
+      targets:
+        Carry: all
+    test:
+      targets: [CarryHandoffTests]
+  Carry:
+    build:
+      targets:
+        Carry: all
+    test:
+      targets:
+        - CarryTests
+        - CarryUITests
+    run:
+      config: Debug
+    archive:
+      config: Release

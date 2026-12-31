@@ -1,0 +1,93 @@
+.editor-options,.section-buttons,.section-tools,.doc-tools,.doc-file,.doc-link,.passage strong {
+  display:flex;align-items:center;gap:8px;
+}
+.editor-info,.editor-options,.section-buttons {flex-wrap:wrap}
+.editor-options {gap:18px}
+.document-editor {min-width:0;max-width:100%;margin-bottom:20px}
+.document-editor.mixed {padding-top:14px}
+.document-editor.mixed .paragraph textarea {min-height:2.25em;margin-block:0;display:block}
+.document-editor.mixed .doc-section {margin:12px 0}
+.document-editor .paragraph {position:relative}
+.document-editor .paragraph.heading textarea,.document-editor .marks-display h3 {font:560 1.78rem/1.3 var(--serif);letter-spacing:-.03em}
+.document-editor .paragraph.subheading textarea,.document-editor .marks-display h4 {font:560 1.45rem/1.34 var(--serif)}
+.document-editor .paragraph.quote textarea {border-left:3px solid var(--quote);padding-left:18px;border-radius:0;font-style:italic}
+.marks-display {position:absolute;inset:4px 0;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;
+  font:410 clamp(1.125rem,1.46vw,1.28rem)/1.75 var(--serif);color:var(--prose)}
+.marks-display blockquote {padding-left:17px;font-style:italic}
+.paragraph.show-marks textarea {color:transparent}
+.mark-bold {font-weight:750}
+.mark-italic {font-style:italic}
+.mark-highlight {background:var(--note);color:var(--note-ink)}
+.mark-code {font-family:monospace;background:var(--hover)}
+.mark-underline {text-decoration:underline}
+.doc-tools {
+  position:sticky;top:0;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  margin:0 -4px 10px;padding:4px;gap:0;overflow-x:auto;scrollbar-width:thin;
+}
+.doc-tools .icon,.section-tools .icon {color:var(--prose)}
+.doc-tools .icon[aria-pressed=true] {background:var(--tint);color:var(--primary)}
+.doc-tools>span {background:var(--edge);width:1px;height:20px;margin:0 4px;flex:none}
+.section-hint,.protected-block {font-size:.84rem;color:var(--muted)}
+.section-hint {margin-bottom:12px}
+.doc-section {min-width:0;scroll-margin:132px 0 120px}
+.doc-section textarea,.doc-section input {scroll-margin:132px 0 120px}
+.section-tools {justify-content:end;border-top:1px solid var(--line);gap:0;margin-bottom:6px}
+.section-tools span {margin-right:auto;font-weight:570;color:var(--muted);text-transform:capitalize;font-size:.8rem}
+.active-section .section-tools {border-color:var(--quote)}
+.active-section .section-tools span {color:var(--primary)}
+.doc-section>ul,.doc-section>ol,.document-read ul,.document-read ol {padding-left:26px;font:410 1.12rem/1.6 var(--serif)}
+.doc-section>ul,.document-read ul {list-style:disc}
+.doc-section>ol,.document-read ol {list-style:decimal}
+.doc-file,.protected-block,.passage,.section-form {background:var(--surface);border-radius:10px;overflow-wrap:anywhere;padding:16px}
+.doc-link {color:var(--primary);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.doc-tag {color:var(--active);font-weight:540}
+.document-read {font:415 1.12rem/1.62 var(--serif);overflow-wrap:anywhere}
+.document-read>* {margin-block:12px;white-space:pre-wrap}
+.document-read .doc-heading {font:560 1.6rem/1.35 var(--serif)}
+.document-read .doc-subheading {font:560 1.33rem/1.35 var(--serif)}
+.document-read blockquote,.section-form blockquote,.passage blockquote {border-left:3px solid var(--quote);padding-left:14px;margin-block:10px;color:var(--prose)}
+.section-form,.passage,.doc-file,.table-scroll,.protected-block {font-family:var(--ui)}
+.section-form label {display:block;font-size:.84rem;margin:0 0 15px}
+.section-form input,.section-form select,.personal-editor .section-form textarea {
+  width:100%;min-width:0;display:block;border-radius:8px;background:var(--paper);font:420 1rem/1.45 var(--ui);
+  padding:10px 13px;border:1px solid var(--edge);margin:6px 0 0;min-height:0;resize:vertical;overflow:auto;
+}
+.section-form input[type=range] {padding:0;accent-color:var(--primary)}
+.box-controls {display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.passage {background:var(--surface);border:1px solid var(--line);font-size:.95rem}
+.passage.detached {background:var(--note);color:var(--note-ink)}
+.passage.detached blockquote,.passage.detached .text-btn {color:inherit}
+.passage .section-buttons {margin-top:8px;gap:16px}
+.passage strong {font-size:.9rem}
+.passage small {display:block;margin:10px 0}
+.table-scroll {overflow:auto;max-width:100%;padding:6px}
+.table-scroll table {width:100%;border-collapse:collapse;table-layout:auto;font-size:.95rem}
+.table-scroll th,.table-scroll td {border:1px solid var(--edge);text-align:left;padding:8px 12px;min-width:100px;overflow-wrap:anywhere}
+.table-scroll tr:first-child {background:var(--surface);font-weight:630}
+.table-edit td {padding:0;min-width:130px}
+.table-edit td input,.list-edit input {background:transparent;border:0;border-radius:0;padding:8px 10px}
+.table-edit tr:first-child input {font-weight:620}
+.table-edit input:focus-visible,.list-edit input:focus-visible {outline-offset:-2px}
+.list-edit>div {display:flex;align-items:center;gap:8px}
+.list-edit>div span {width:32px;text-align:right}
+.list-edit input {flex:1;min-width:0;font:430 1.12rem/1.5 var(--serif)}
+.paper-layer {position:relative;container-type:inline-size}
+.ink-sheet.enlarged .paper-layer {width:1152px;min-width:145%}
+.ink-sheet.enlarged .paper-layer img {width:100%;min-width:100%}
+.paper-layer .paper-text {
+  position:absolute;overflow:hidden;white-space:pre-wrap;display:block;overflow-wrap:anywhere;min-height:0;
+  font:500 2.7cqw/1.3 var(--serif);text-align:left;color:#1d3028;
+}
+.paper-layer button.paper-text {cursor:grab;touch-action:none;border:1px dashed #456d5a;background:#fffc;}
+.personal-editor .savebar {z-index:4}
+@media(max-width:580px) {
+  .editor-info {gap:2px 10px}
+  .editor-options {justify-content:space-between;gap:14px}
+  .editor-options button {font-size:.8rem}
+  .doc-tools {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;position:static}
+  .doc-tools:has(>button:nth-of-type(16)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .doc-tools>span {display:none}
+  .doc-tools button.icon {min-width:40px;min-height:42px;flex:1}
+  .section-tools .icon {min-width:40px}
+  .passage,.section-form {padding:14px}
+}

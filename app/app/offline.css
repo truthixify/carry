@@ -1,0 +1,10 @@
+.offline-options,.offline-check,.offline-start{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;line-height:1.5;overflow-wrap:anywhere}
+.offline-options p,.offline-check h3,.offline-start h1{margin:0}
+.offline-options small{display:block;color:var(--muted);line-height:1.5}
+.offline-options .project-form label.offline-pick{display:flex;gap:12px;align-items:center}
+.offline-pick input[type=checkbox]{accent-color:var(--primary);width:18px;min-width:18px;height:18px;margin:0}
+.offline-budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.offline-budget label,.offline-budget input{min-width:0}
+.offline-check{padding:16px;background:var(--sidebar);border-radius:12px}
+.offline-start{width:min(100%,420px);text-align:left}
+.offline-start h1{font:500 2rem/1.15 var(--serif)}

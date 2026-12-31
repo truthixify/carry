@@ -1,0 +1,362 @@
+[
+  {
+    "kind": "coursework",
+    "rows": [
+      {
+        "name": "Sketch",
+        "done": "no"
+      },
+      {
+        "name": "Submission",
+        "requires": "@0",
+        "done": "no"
+      }
+    ],
+    "totals": [],
+    "notes": [
+      "Blocked by Sketch"
+    ],
+    "control": [
+      0,
+      0
+    ],
+    "after": [
+      "Ready to submit"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "training",
+    "rows": [
+      {
+        "name": "Pulls",
+        "plan_sets": "3",
+        "plan_reps": "10",
+        "sets": "3",
+        "reps": "8"
+      }
+    ],
+    "totals": [
+      "24"
+    ],
+    "notes": [
+      "24 repetitions · plan 30 · difference -6"
+    ],
+    "control": [
+      0,
+      0
+    ],
+    "after": [
+      "27 repetitions · plan 30 · difference -3"
+    ],
+    "expected": [
+      "27"
+    ]
+  },
+  {
+    "kind": "tutoring",
+    "rows": [
+      {
+        "name": "David",
+        "event": "Paid",
+        "quantity": "10"
+      },
+      {
+        "name": "David",
+        "event": "Single",
+        "quantity": "5"
+      }
+    ],
+    "totals": [
+      "5"
+    ],
+    "notes": [],
+    "control": [
+      0,
+      1
+    ],
+    "after": [],
+    "expected": [
+      "4.5"
+    ]
+  },
+  {
+    "kind": "orders",
+    "rows": [
+      {
+        "name": "Oven",
+        "event": "Capacity",
+        "start": "09:00",
+        "end": "11:30",
+        "slots": "12"
+      },
+      {
+        "name": "Sun",
+        "event": "Pickup",
+        "start": "09:30",
+        "end": "10:00",
+        "slots": "5"
+      },
+      {
+        "name": "Pear",
+        "event": "Request",
+        "start": "09:30",
+        "end": "10:30",
+        "slots": "4"
+      }
+    ],
+    "totals": [],
+    "notes": [
+      "3 slots free"
+    ],
+    "control": [
+      2,
+      0
+    ],
+    "after": [
+      "1 slot short"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "exams",
+    "rows": [
+      {
+        "name": "Geometry",
+        "exam": "2028-03-01",
+        "concept": "angles",
+        "minutes": "30",
+        "available": "45",
+        "missed": "yes"
+      },
+      {
+        "name": "Biology",
+        "exam": "2028-03-07",
+        "concept": "roots",
+        "minutes": "20",
+        "available": "45",
+        "missed": "yes"
+      }
+    ],
+    "totals": [
+      "50"
+    ],
+    "notes": [
+      "2028-02-29 · 50 of 45 minutes · Move 5 minutes to another day."
+    ],
+    "control": [
+      0,
+      0
+    ],
+    "after": [
+      "2028-02-29 · 20 of 45 minutes"
+    ],
+    "expected": [
+      "20"
+    ]
+  },
+  {
+    "kind": "invoices",
+    "rows": [
+      {
+        "name": "Arch Studio",
+        "work": "A",
+        "units": "2",
+        "currency": "USD",
+        "rate": "50",
+        "approved": "yes"
+      },
+      {
+        "name": "Arch Studio",
+        "work": "B",
+        "units": "1",
+        "currency": "USD",
+        "rate": "50",
+        "approved": "no"
+      }
+    ],
+    "totals": [
+      "100"
+    ],
+    "notes": [
+      "Awaiting approval"
+    ],
+    "control": [
+      1,
+      0
+    ],
+    "after": [
+      "Draft only. Nothing was sent or charged."
+    ],
+    "expected": [
+      "150"
+    ]
+  },
+  {
+    "kind": "production",
+    "rows": [
+      {
+        "name": "A",
+        "event": "Draft",
+        "shot": "Bridge",
+        "approved": "no"
+      },
+      {
+        "name": "B",
+        "event": "Draft",
+        "shot": "Bridge",
+        "approved": "no"
+      },
+      {
+        "name": "C",
+        "event": "Draft",
+        "shot": "Window",
+        "approved": "no"
+      },
+      {
+        "name": "Take 3",
+        "event": "Take",
+        "shot": "Bridge",
+        "approved": "no"
+      }
+    ],
+    "totals": [],
+    "notes": [
+      "Missing shot · Bridge",
+      "Missing shot · Bridge",
+      "Missing shot · Window"
+    ],
+    "control": [
+      3,
+      0
+    ],
+    "after": [
+      "Bridge · Take 3",
+      "Bridge · Take 3",
+      "Missing shot · Window"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "expenses",
+    "rows": [
+      {
+        "name": "Lunch",
+        "category": "Food",
+        "currency": "GBP",
+        "amount": "12",
+        "confirmed": "yes"
+      },
+      {
+        "name": "Bus",
+        "category": "Trip",
+        "currency": "NGN",
+        "amount": "450",
+        "confirmed": "yes"
+      },
+      {
+        "name": "Ride",
+        "category": "Trip",
+        "currency": "GBP",
+        "amount": "3",
+        "confirmed": "no"
+      }
+    ],
+    "totals": [
+      "12",
+      "450",
+      "0"
+    ],
+    "notes": [
+      "Excluded until confirmed"
+    ],
+    "control": [
+      2,
+      0
+    ],
+    "after": [],
+    "expected": [
+      "12",
+      "450",
+      "3"
+    ]
+  },
+  {
+    "kind": "packing",
+    "rows": [
+      {
+        "name": "Jacket",
+        "events": "Talk, Dinner",
+        "state": "Packed"
+      },
+      {
+        "name": "Shirt",
+        "events": "Talk",
+        "state": "Available"
+      },
+      {
+        "name": "Coat",
+        "events": "Talk, Dinner",
+        "state": "Available"
+      },
+      {
+        "name": "Wrap",
+        "events": "Dinner",
+        "state": "Available"
+      }
+    ],
+    "totals": [],
+    "notes": [
+      "Every planned event is covered."
+    ],
+    "control": [
+      0,
+      1
+    ],
+    "after": [
+      "Minimum extra pieces for full coverage · 1 · Coat"
+    ],
+    "expected": []
+  },
+  {
+    "kind": "applications",
+    "rows": [
+      {
+        "name": "Field lab",
+        "role": "Student",
+        "status": "Applied",
+        "submitted": "2028-02-29"
+      }
+    ],
+    "totals": [],
+    "notes": [],
+    "control": [
+      0,
+      0
+    ],
+    "after": [],
+    "expected": []
+  },
+  {
+    "kind": "list",
+    "rows": [
+      {
+        "name": "Exported data",
+        "quantity": "0",
+        "done": "no"
+      }
+    ],
+    "totals": [
+      "0"
+    ],
+    "notes": [],
+    "control": [
+      0,
+      0
+    ],
+    "after": [],
+    "expected": [
+      "1"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+# Use this project variant when Carry and CarryShare share an App Group.
+include:
+  - path: project.yml
+settings:
+  base:
+    CARRY_SHARE_GROUP: group.app.carrynotes.workspace$(CARRY_SUFFIX).incoming
+targets:
+  Carry:
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Share/Share.entitlements
+    dependencies:
+      - target: CarryShare
+        embed: true
+  CarryShare:
+    platform: iOS
+    type: app-extension
+    sources:
+      - Share/ShareViewController.swift
+      - Carry/IncomingShare.swift
+      - Carry/ShareProvider.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace$(CARRY_SUFFIX).share
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: Share/Share.entitlements
+        INFOPLIST_FILE: Share/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Carry

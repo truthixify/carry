@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "first": {
+    "action": "save",
+    "owner": "aa1ab321-ecc7-438d-9e23-78e870da035a",
+    "operation": "7454d7d1-fbc6-4551-bec8-6e2fa578981a",
+    "note": "1aae0564-a8fc-4fe6-b70c-830678786148",
+    "block": "c23ec6dd-40f5-450f-a446-a6c3ddae1460",
+    "space": "d51629fe-f30d-4c4c-a414-8e6b70d0dc14",
+    "spaceTitle": "West bank",
+    "base": 0,
+    "title": "River observations",
+    "text": "Water depth 1.5 m"
+  },
+  "acknowledgement": {
+    "operation": "7454d7d1-fbc6-4551-bec8-6e2fa578981a",
+    "action": "save",
+    "device": "b657084c-81c2-4dac-85f5-f1d23f6270eb",
+    "at": 1798416000123,
+    "note": "1aae0564-a8fc-4fe6-b70c-830678786148",
+    "revision": 1
+  },
+  "retry": {
+    "action": "receipt",
+    "operation": "7454d7d1-fbc6-4551-bec8-6e2fa578981a"
+  },
+  "partialEdit": {
+    "action": "save",
+    "owner": "aa1ab321-ecc7-438d-9e23-78e870da035a",
+    "operation": "7b244fc3-1af8-4b9b-909e-69dba848505e",
+    "note": "1aae0564-a8fc-4fe6-b70c-830678786148",
+    "block": "c23ec6dd-40f5-450f-a446-a6c3ddae1460",
+    "space": "d51629fe-f30d-4c4c-a414-8e6b70d0dc14",
+    "base": 1,
+    "title": "River observations",
+    "text": "Water depth 1.5 m at noon",
+    "source": {"id":"596dbaa1-9084-430d-913c-80f66c89142f","revision":"8","locator":"row 3, depth"}
+  },
+  "conflict": {
+    "id": "eb95f0b7-69a7-4b57-a47b-1d64da82f1df",
+    "reason": "overlap",
+    "author": "iPhone",
+    "device": "d547c543-7047-4a2b-bfd5-27d3acb8d48d",
+    "createdAt": 1798416200123,
+    "write": {
+      "action":"save",
+      "owner":"aa1ab321-ecc7-438d-9e23-78e870da035a",
+      "operation":"9a5c07c3-0d10-4865-b1ee-945e0b58c04c",
+      "note":"1aae0564-a8fc-4fe6-b70c-830678786148",
+      "block":"c23ec6dd-40f5-450f-a446-a6c3ddae1460",
+      "space":"d51629fe-f30d-4c4c-a414-8e6b70d0dc14",
+      "base":1,
+      "title":"River observations",
+      "text":"Water depth 1.4 m"
+    }
+  },
+  "attachment": {
+    "id":"8de51eef-1f4f-4ce6-8021-23fcadad8ade",
+    "kind":"attachment",
+    "file":"596dbaa1-9084-430d-913c-80f66c89142f",
+    "name":"River.csv",
+    "bytes":240
+  },
+  "staleCitation": {
+    "viewed":{"id":"596dbaa1-9084-430d-913c-80f66c89142f","revision":"8","locator":"row 3, depth"},
+    "currentRevision":"9",
+    "status":"needsReview"
+  },
+  "tombstone": {
+    "removed":["1aae0564-a8fc-4fe6-b70c-830678786148"],
+    "cursor":"85788bc2-258a-4b70-92c2-91e367c6ddf3.6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "1aae0564-a8fc-4fe6-b70c-830678786148",
+  "space": "d51629fe-f30d-4c4c-a414-8e6b70d0dc14",
+  "title": "River observations — week 3",
+  "blocks": [
+    {"id":"c23ec6dd-40f5-450f-a446-a6c3ddae1460","kind":"text","text":"Bẹ́ẹ̀ ni.\n水の深さ · 1.5 m"},
+    {"id":"cfc429df-576f-44c0-8d10-23d348921ecb","kind":"ink.v2","payload":{"page":2,"points":[[1.5,3],[8,0]],"visible":true,"caption":null}},
+    {"id":"8de51eef-1f4f-4ce6-8021-23fcadad8ade","kind":"attachment","file":"596dbaa1-9084-430d-913c-80f66c89142f","name":"River.csv","bytes":240},
+    {"id":"74778fee-92be-4774-b5c3-93a804aaad32","kind":"text","text":"Check the second reading."}
+  ],
+  "revision": 3,
+  "updatedAt": 1798416000123,
+  "updatedBy": "iPad",
+  "device": "b657084c-81c2-4dac-85f5-f1d23f6270eb"
+}

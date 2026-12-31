@@ -1,0 +1,13 @@
+# Generate this variant only for a signing team and App IDs with Push Notifications.
+include:
+  - path: project.yml
+targets:
+  Carry:
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Push/Carry.entitlements
+      configs:
+        Debug:
+          CARRY_PUSH_ENVIRONMENT: development
+        Release:
+          CARRY_PUSH_ENVIRONMENT: production

@@ -1,0 +1,42 @@
+.decision-tabs {margin:0 0 10px;gap:clamp(10px,4vw,24px);flex-wrap:wrap;row-gap:0}
+.decision-tabs button {font-size:.91rem}
+.decision-row,.decision-next>div,.decision-notices,.decision-new,.decision-back {
+  display:flex;align-items:center;gap:10px;
+}
+.decision-row {
+  width:100%;text-align:left;border-bottom:1px solid var(--line);min-height:60px;padding:16px 0;gap:14px;
+}
+.decision-row>svg {color:var(--primary);flex-shrink:0}
+.decision-row>span {display:grid;gap:4px;min-width:0;flex:1;overflow-wrap:anywhere}
+.decision-row strong {font-size:1rem;font-weight:560}
+.decision-row small,.decision-quote small {font-size:.82rem;color:var(--muted)}
+.decision-row:hover strong {color:var(--primary);text-decoration:underline}
+.decision-next {margin:24px 0}
+.decision-next>div {justify-content:space-between}
+.desk .decision-next h2.eyebrow {margin:0}
+.decision-back {margin-bottom:16px}
+.decision-detail {overflow-wrap:anywhere}
+.decision-detail h3 {font:normal clamp(1.4rem,2.7vw,1.78rem)/1.18 var(--serif);margin:6px 0}
+.decision-detail h4 {margin:16px 0 5px}
+.decision-detail p {margin:8px 0;line-height:1.55}
+.decision-detail .decision-state {color:var(--primary);font-size:.91rem;font-weight:630}
+.decision-diff {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.decision-quote {
+  background:var(--paper);padding:10px 15px;border-left:3px solid var(--line);
+  overflow-wrap:anywhere;white-space:pre-wrap;max-height:38vh;overflow:auto;
+}
+.decision-quote.proposed {border-color:var(--primary)}
+.decision-quote p {font:normal 1.08rem/1.5 var(--serif);margin:3px 0}
+.decision-quote svg {width:16px;vertical-align:middle}
+.decision-notices {gap:18px;flex-wrap:wrap;margin:10px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.decision-versions {display:flex;flex-direction:column;align-items:flex-start}
+.decision-versions button {text-align:left}
+.decision-result {font-weight:550}
+.decision-compose textarea {min-height:116px;resize:vertical;line-height:1.48;padding:12px;width:100%}
+.decision-compose label,.decision-compose select {min-width:0;max-width:100%}
+@media(max-width:560px) {
+  .decision-diff {grid-template-columns:minmax(0,1fr)}
+  .decision-tabs button {font-size:.845rem}
+  .decision-tabs {column-gap:14px}
+  .decision-row {gap:8px}
+}

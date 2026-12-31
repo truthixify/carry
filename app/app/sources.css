@@ -1,0 +1,86 @@
+.source-list,.source-reader,.source-import {min-width:0;overflow-wrap:anywhere}
+.source-row {display:flex;align-items:center;text-align:left;gap:14px;border-bottom:1px solid var(--line);padding:16px 0;width:100%;min-height:64px}
+.source-row span {display:grid;gap:6px;min-width:0;flex:1;font-size:.98rem}
+.source-row small,.source-version small,.source-foot {font-size:.84rem;color:var(--muted)}
+.source-row svg {color:var(--primary)}
+button.source-row:hover strong {text-decoration:underline;text-underline-offset:4px;color:var(--primary)}
+.source-import p,.source-empty p,.source-explanation {font-size:.94rem;line-height:1.55;margin:12px 0}
+.source-import .desk-actions,.source-actions {margin:16px 0}
+.source-empty h3 {font-family:var(--serif);font-weight:500;font-size:1.38rem;margin:30px 0 0}
+.source-empty p {max-width:44ch;color:var(--muted)}
+.source-version {min-width:0}
+.source-version h4 {font:normal 1.3rem/1.25 var(--serif);margin:16px 0 6px}
+.source-version img {display:block;max-height:380px;max-width:100%;margin:16px auto;object-fit:contain}
+.source-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:center}
+.source-comparison {align-items:start}
+.source-grid {width:100%;overflow:auto}
+.source-grid th,.source-grid td {font-size:.875rem;text-align:left;padding:10px;vertical-align:top;white-space:pre-wrap;border-bottom:1px solid var(--line);min-width:72px}
+.source-grid table {border-collapse:collapse;width:100%;color:var(--prose)}
+.source-grid th.picked {color:var(--primary);border-color:var(--primary)}
+.source-grid th:first-child {min-width:40px}
+.source-grid td.picked {background:var(--surface)}
+.source-line {border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+.source-line p {white-space:pre-wrap;font:normal 1.05rem/1.5 var(--serif);margin:5px 0}
+.source-reader audio {max-width:100%;margin:10px 0 18px}
+.source-pages {display:flex;align-items:center;gap:12px;justify-content:center;margin:8px 0}
+.source-picker {padding:14px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.source-manifest {font-size:.89rem;overflow-wrap:anywhere;padding-left:16px}
+.source-foot {border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.source-foot summary {cursor:pointer;min-height:36px}
+.source-foot code {font-size:.79rem}
+.doc-file {flex-wrap:wrap}
+@media(max-width:620px) {
+  .source-pair {grid-template-columns:minmax(0,1fr);gap:0}
+  .source-pair>.btn {margin-bottom:14px;justify-self:start}
+  .source-list .project-search {gap:7px}
+  .source-list .desk-search {min-width:0}
+  .project-tabs {column-gap:18px}
+  .source-actions .btn {font-size:.8rem;padding-inline:10px}
+}
+
+.file-changes {border-left:3px solid var(--primary);padding:10px 14px;background:var(--surface);margin:10px 0 18px}
+.file-changes p {display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;line-height:1.5;margin:9px 0}
+.file-changes b,.file-changes summary {color:var(--primary)}
+.file-changes summary {cursor:pointer;font-size:.85rem;min-height:32px;padding:8px 0}
+.ink-sheet .paper-text.photo-object {padding:0;background:none;display:grid;place-items:center}
+.ink-sheet .paper-layer .photo-object img.paper-photo {width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:0;pointer-events:none}
+
+
+.box-sources {padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.box-sources>summary {display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;color:var(--primary);font-weight:600;list-style:none}
+.box-sources>summary::after {content:"+";margin-left:auto;font-size:1.2rem}
+.box-sources[open]>summary::after {content:"−"}
+.box-sources p,.box-config label,.box-example label {font-size:.9rem;line-height:1.48;margin:6px 0 10px}
+.box-sources svg {width:17px;height:17px}
+.box-connection {padding:14px 0;border-top:1px solid var(--line)}
+.box-connection h4 {margin:0 0 8px;font-size:1rem}
+.box-example {margin:8px 0;padding:11px;background:var(--surface);border-left:2px solid var(--primary)}
+.box-example summary {font-size:.88rem;cursor:pointer;color:var(--primary);font-weight:600}
+.box-example>small,.box-config>small {display:block;font-size:.85rem;color:var(--muted)}
+.box-config,.box-sources label:not(.box-check) {display:grid;gap:7px;min-width:0}
+.box-config {margin-top:10px}
+.box-sources select,.box-sources input {min-width:0;max-width:100%}
+.box-sources .box-check {display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.box-check input[type="checkbox"] {width:16px;height:16px;flex:none;accent-color:var(--primary)}
+
+
+.source-anchor,.claim-review {display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.source-anchor {margin:6px 0;border-left:2px solid var(--primary);padding:10px 14px;background:var(--surface)}
+.source-anchor.fixed {gap:2px;margin:12px 0 0;font-family:var(--sans)}
+.source-anchor.fixed button {justify-self:start;text-align:left}
+.source-anchor label {display:grid;min-width:0;gap:5px;color:var(--prose);font-size:.86rem}
+.source-anchor input,.source-anchor select,.source-anchor textarea {width:100%;min-width:0;max-width:100%}
+.source-anchor small,.claim-review small {font-size:.82rem;color:var(--muted);line-height:1.45}
+.source-locations {display:grid;max-height:13rem;overflow:auto}
+.source-locations .text-btn {display:block;padding-block:9px;border-bottom:1px solid var(--line);text-align:left}
+.evidence-reading p,.evidence-pair p {margin:3px 0;font-size:1.25rem;font-family:var(--serif);white-space:pre-wrap}
+.evidence-pair {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:16px 12px;background:var(--surface);border-block:1px solid var(--line)}
+.evidence-pair>div {align-self:start;max-height:18rem;overflow:auto}
+.evidence-pair>div:last-child p {color:var(--primary);font-weight:600}
+.evidence-pair svg,.claim-file svg {width:16px;height:16px;color:var(--primary)}
+.claim-file {display:flex;align-items:center;gap:6px;font-size:.88rem}
+.claim-review {margin:4px 0 18px;gap:7px}
+.claim-review p {margin:3px 0}
+.claim-review blockquote {font:normal 1.3rem/1.45 var(--serif);white-space:pre-wrap;margin:0 0 6px}
+.claim-review .desk-actions {margin-block:9px 0}
+

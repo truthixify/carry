@@ -1,0 +1,85 @@
+// Dedicated, isolated test devices and a throwaway development account.
+import { strict as assert } from 'node:assert';
+import { randomUUID as id } from 'node:crypto';
+import { resolve } from 'node:path';
+import { chromium,expect } from '@playwright/test';
+import { state } from '../evidence-journey.ts';
+import { begin,click,dialogue,panel } from '../sharing-journey.ts';
+import { send } from '../navigation-journey.ts';
+import { sha,unpack } from '../../lib/carry/archive.ts';
+import type { TransferCommand,Transfer } from '../../lib/carry/transfer.ts';
+import { Devices } from './devices.ts';
+import { RecoveryRelay,origin } from './relay.ts';
+
+const devices=new Devices();
+await devices.check();
+assert((await devices.checkApple(['iPhone','iPad']))>=19);
+const relay=new RecoveryRelay(devices.directory);
+const browser=await chromium.launch();
+const context=await browser.newContext({baseURL:origin});
+const build=process.argv[2]?resolve(process.argv[2]):undefined;
+try {
+  await relay.start(build);
+  const web=await context.newPage();
+  await begin(web,devices.user);
+  const a=await state(web);
+  const owner=a.owner,first=a.notes[0];
+  await click(web,'Import & export');
+  await dialogue(web,'Export').click();
+  await dialogue(web,'Preview PDF').click();
+  await expect(panel(web).locator('canvas')).toBeVisible({timeout:12000});
+  await web.close();
+  await relay.restart(build);
+  await devices.apple('iPhone','testPreparePortableCopy');
+  await relay.restart(build);
+  const review=await context.newPage();
+  const command=async (command:TransferCommand)=>(await send(review,{owner,action:'portable',command})).portable!;
+  const download=async (copy:Transfer)=>{
+    const {data,done}=await command({kind:'download',transfer:copy.id,proof:copy.proof!,offset:0});
+    assert(done);
+    const bytes=Buffer.from(data!,'base64');
+    assert.equal(sha(bytes),copy.digest);
+    const files=await unpack(bytes);
+    const manifest=JSON.parse(files.get('manifest.json')!.toString());
+    assert.equal(manifest.notes.length,1);
+    assert.equal(manifest.notes[0].versions[0].blocks[0].text,'The first reading was clear.');
+    return bytes;
+  };
+  const items=(await command({kind:'list'})).transfers!;
+  assert.deepEqual(items.map(i=>i.kind),['editable','pdf']);
+  const zip=await download(items[0]);
+  const transfer=id();
+  await command({kind:'start',title:'Restored fieldwork',transfer,conflict:'rename',
+    files:[{path:'project.zip',bytes:zip.length,digest:sha(zip)}]});
+  await command({kind:'upload',transfer,part:0,offset:0,data:zip.toString('base64')});
+  assert.equal((await state(review)).notes.length,1);
+  await review.goto('about:blank');
+  await relay.restart(build);
+  await devices.apple('iPad','testConfirmPortableCopy');
+  await relay.restart(build);
+  const again=await context.newPage();
+  const after=await state(again);
+  const target=after.spaces.find(s=>s.title==='Restored fieldwork')!;
+  assert(target&&target.id!==first.space);
+  assert.equal(after.notes.length,2);
+  const restored=after.notes.find(n=>n.space===target.id)!;
+  assert.equal(restored.updatedBy,'iPad');
+  assert.notEqual(restored.id,first.id);
+  assert.notEqual(restored.blocks[0].id,first.blocks[0].id);
+  assert.equal(restored.blocks[0].text,first.blocks[0].text);
+  for(const item of items) await command({kind:'discard',transfer:item.id});
+  await devices.apple('iPad','testExportRestoredProject');
+  await relay.restart(build);
+  const final=(await command({kind:'list'})).transfers!;
+  assert.deepEqual(final.map(i=>i.kind),['editable']);
+  assert.equal(final[0].options?.history,true);
+  assert.equal(final[0].options?.note,restored.id);
+  await download(final[0]);
+  await command({kind:'discard',transfer:final[0].id});
+  assert.deepEqual((await command({kind:'list'})).transfers,[]);
+  assert.deepEqual(relay.errors,[]);
+  console.log('PDF preview, cancelled destination, verified ZIP, fresh identities and cleanup across both Apple clients and the browser and five restarts passed.');
+} finally {
+  await browser.close();
+  await relay.close();
+}

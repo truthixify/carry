@@ -1,0 +1,26 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+.carry/
+/tmp/
+playwright-report/
+test-results/
+.DS_Store
+# Local native tool output and signing configuration
+**/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.jks
+*.keystore
+local.properties
+*.xcarchive/
+*.local.xcconfig

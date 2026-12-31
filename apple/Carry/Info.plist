@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CarryPushEnvironment</key>
+    <string>$(CARRY_PUSH_ENVIRONMENT)</string>
+    <key>CarryShareGroup</key>
+    <string>$(CARRY_SHARE_GROUP)</string>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>app.carrynotes.editable-ink</string>
+            <key>UTTypeDescription</key>
+            <string>Carry ink</string>
+            <key>UTTypeConformsTo</key>
+            <array><string>public.json</string></array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array><string>carryink</string></array>
+            </dict>
+        </dict>
+    </array>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Carry source</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.adobe.pdf</string>
+                <string>public.plain-text</string>
+                <string>public.comma-separated-values-text</string>
+                <string>net.daringfireball.markdown</string>
+                <string>public.png</string>
+                <string>public.jpeg</string>
+                <string>org.webmproject.webp</string>
+                <string>com.microsoft.waveform-audio</string>
+                <string>public.mp3</string>
+                <string>public.mpeg-4-audio</string>
+            </array>
+        </dict>
+    </array>
+    <key>NSAlarmKitUsageDescription</key>
+    <string>Set the wake alarms and focus cues you choose on this device.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Turn a recording you choose into editable words on this device.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Record a voice note only when you tap Record. Listen before you choose where to save it.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Scan a page or photograph your notes. Review the image before choosing where to file it.</string>
+    <key>CarrySchema</key>
+    <integer>1</integer>
+    <key>CarryOrigin</key>
+    <string>$(CARRY_ORIGIN)</string>
+    <key>CarryCallback</key>
+    <string>$(CARRY_SCHEME)</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>$(CARRY_SCHEME)</string></array>
+        </dict>
+    </array>
+</dict>
+</plist>

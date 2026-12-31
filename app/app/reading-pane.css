@@ -1,0 +1,35 @@
+.reading-frame{display:grid;position:relative;flex:1;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.reading-frame.open{grid-template-columns:minmax(0,1fr) 12px minmax(0,var(--reading-size))}
+.reading-frame.open.stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 12px minmax(0,var(--reading-size))}
+.reading-grip{cursor:col-resize;touch-action:none;position:relative;display:grid;place-items:center;background:linear-gradient(to right,transparent 5px,var(--line) 5px,var(--line) 6px,transparent 6px)}
+.reading-grip:after{content:"";width:4px;height:44px;border-radius:4px;background:var(--edge)}
+.stacked .reading-grip{cursor:row-resize;background:linear-gradient(to bottom,transparent 5px,var(--line) 5px,var(--line) 6px,transparent 6px)}
+.stacked .reading-grip:after{width:44px;height:4px}
+.reading-grip:is(:hover,:focus-visible):after{background:var(--primary)}
+.reading-grip:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.reading-dock{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 clamp(12px,1.6vw,24px) 30px;overflow-wrap:anywhere}
+.reading-dock>header{display:flex;align-items:center;gap:16px;position:sticky;top:0;background:var(--surface);padding:8px 0;border-bottom:1px solid var(--line);z-index:2;margin-bottom:14px}
+.reading-dock>header .icon{margin-left:auto}
+.reading-dock>header button[aria-pressed=false]{color:var(--muted);font-weight:400}
+.reading-dock :is(input,select){width:100%;min-width:0;max-width:100%}
+.reading-dock :is(input,select,label){min-width:0}
+.reading-dock p{line-height:1.6}
+.reading-dock .source-pair{grid-template-columns:1fr}
+.reading-dock .source-grid{max-width:100%}
+.reading-drop{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--primary);border-radius:14px;background:var(--surface);color:var(--primary);z-index:10;text-align:center;pointer-events:none}
+.reading-frame.open .desk-paper{padding-inline:clamp(16px,2.7vw,40px)}
+.reading-frame.open .editor-info,.reading-frame.open .savebar{flex-wrap:wrap;gap:8px}
+.reading-frame.open .editor-options{gap:12px}
+.reading-frame.open .desk-scroll{min-width:0}
+.pdf-reading{margin-block:16px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px}
+.pdf-reading .print-view{width:100%}
+.marked-sheet{display:grid;grid-template-columns:minmax(0,1fr)}
+.marked-sheet>canvas{grid-area:1/1;display:block}
+.marked-sheet>canvas[hidden]{visibility:hidden}
+.marked-sheet .pdf-layer{box-shadow:none;z-index:0}
+.pdf-options{grid-area:2/1;display:grid;gap:10px;justify-items:start;margin-block:8px}
+.pdf-options label,.pdf-options small{font-size:.875rem}
+.pdf-options .desk-actions{flex-wrap:wrap}
+.pdf-options .icon[aria-pressed=true]{background:var(--primary);color:var(--surface)}
+.pdf-options label input[type=checkbox]{width:1rem;height:1rem;vertical-align:middle;accent-color:var(--primary)}
+.reading-dock .sheet-pager{top:0;gap:2px;flex-wrap:wrap}

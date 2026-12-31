@@ -1,0 +1,45 @@
+# A local integration runner only. The standard and App Group builds
+# never include the enrollment adapter or read invented test credentials.
+include:
+  - path: project.yml
+name: CarryRecovery
+settings:
+  base:
+    SUPPORTED_PLATFORMS: iphonesimulator
+    CARRY_ORIGIN: http://127.0.0.1:42773
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG CARRY_RECOVERY"
+targets:
+  Carry:
+    sources:REPLACE:
+      - path: Carry
+        excludes: [HostedLogin.swift]
+      - path: Recovery
+      - path: ../lib/carry/tool-math.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-kinds.cjs
+        buildPhase: resources
+      - path: ../lib/carry/tool-runtime.cjs
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace.test
+        INFOPLIST_KEY_CFBundleDisplayName: Carry Test
+        CARRY_SCHEME: carrynotes-test
+  CarryRecoveryTests:
+    platform: iOS
+    type: bundle.unit-test
+    sources: [RecoveryTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.carrynotes.workspace.recovery-tests
+    dependencies:
+      - target: Carry
+schemes:
+  LocalRecovery:
+    build:
+      targets:
+        Carry: all
+    test:
+      targets: [CarryRecoveryTests, CarryHandoffTests]

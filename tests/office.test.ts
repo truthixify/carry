@@ -1,0 +1,207 @@
+import test,{type TestContext} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as id} from 'node:crypto';
+import {fixture} from './workspace-fixture.ts';
+import {messages} from '../lib/carry/alert-inbox.ts';
+import {officeRequest,type OfficeCommand,type OfficeFacts,type OfficeGroup} from '../lib/carry/office.ts';
+import {leaveOffice} from '../lib/carry/office-store.ts';
+import type {FocusWrite} from '../lib/carry/focus.ts';
+
+const day=86_400_000;
+const exception='Can we have another day?';
+function setup(t:TestContext) {
+  t.mock.timers.enable({apis:['Date'],now:Date.now()});
+  const f=fixture(t),host=f.device('iPad'),phone=f.device('iPhone'),room=id(),space=host.create(id(),'Private course');
+  const secret=host.write(space,'Considering a change to Wednesday.','Private amendments');
+  const fact={id:id(),question:'When is the essay due?',aliases:['Essay deadline?'],statement:'The essay is due Tuesday at noon.',source:'Essay guide · page 3'};
+  const value:OfficeFacts={title:'Composition',policy:'published',expires:Date.now()+10*day,days:7,facts:[fact]};
+  function api(d:typeof host,command:OfficeCommand){
+    const response=d.send({action:'office',owner:d.owner,command});
+    assert.deepEqual(Object.keys(response),['office']);
+    assert.equal(response.office!.owner,d.owner);
+    return response.office!;
+  }
+  const publish=(version=0,facts=value)=>api(host,{kind:'publish',operation:id(),room,space,version,value:facts}).studio!;
+  const first=publish(),code=first.code!,edition=first.edition;
+  const guest=(n=0)=>f.device('iPhone','student-'+n);
+  const a=guest(),b=guest(1);
+  const visit=(d=a,link=code)=>api(d,{kind:'visit',code:link}).visit!;
+  const ask=(d=a,question=exception,personal=false,days:1|7|30=7,operation:string=id())=>
+    api(d,{kind:'ask',code,edition,operation,question,personal,days}).visit!;
+  const studio=()=>api(phone,{kind:'studio',room}).studio!;
+  const writer=(version=1)=>({version,operation:id(),room});
+  const group=(g:OfficeGroup,recipients=g.questions.filter(q=>q.state==='queued').map(q=>q.id))=>
+    ({...writer(),group:g.id,revision:g.revision,recipients});
+  const alerts=()=>{phone.read();return messages(f.db,host.owner).filter(v=>v.active&&v.source==='office');};
+  return {f,host,phone,guest,secret,space,a,b,api,room,fact,value,publish,first,code,edition,visit,ask,studio,writer,group,alerts};
+}
+test('only explicit facts and this guest’s answers leave the service, duplicates remain private',t=>{
+  const s=setup(t);
+  const publicPage=s.visit();
+  const serialized=JSON.stringify(publicPage);
+  for(const phrase of [s.host.owner,s.space,s.secret.note,s.room,'Wednesday','Private course','Private amendments','activity','members'])assert(!serialized.includes(phrase));
+  assert.deepEqual(publicPage.board,s.first.board);
+  const answer=s.ask(s.a,'Essay deadline?').own[0];
+  assert.equal(answer.state,'cited');
+  assert.equal(answer.source,s.fact.source);
+  assert.equal(answer.fact,s.fact.id);
+  assert.equal(answer.reply,s.fact.statement);
+  assert.deepEqual(s.visit(s.b).own,[]);
+  assert.throws(()=>s.api(s.b,{kind:'studio',room:s.room}),{code:'unavailable'});
+  assert.throws(()=>s.api(s.b,{kind:'forget',code:s.code,edition:1,operation:id(),question:answer.id}),{code:'unavailable'});
+  const operation=id();
+  const page=s.ask(s.b,exception,false,7,operation);
+  assert.equal(page.own[0].state,'queued');
+  assert.deepEqual(s.ask(s.b,exception,false,7,operation),page);
+  assert.deepEqual(s.ask(s.b,exception),page);
+  assert.throws(()=>s.ask(s.b,'Other class',false,7,operation),{code:'changed'});
+  assert(!JSON.stringify(s.visit(s.a)).includes(exception));
+  const own=s.ask(s.a,'When is the essay due?',true);
+  assert.equal(own.own[0].state,'queued');
+  assert.equal(own.own[0].reply,undefined);
+  const updated=s.publish(1,{...s.value,facts:[s.fact,{...s.fact,id:id(),statement:'Check with the office.'}]});
+  assert.throws(()=>s.visit(),{code:'unavailable'});
+  assert.throws(()=>s.ask(s.b,exception,false,7,operation),{code:'unavailable'});
+  const ambiguous=s.api(s.a,{kind:'ask',edition:2,code:updated.code!,question:s.fact.question,days:1,personal:false,operation:id()}).visit!;
+  assert.equal(ambiguous.own.length,1);
+  assert.equal(ambiguous.own[0].state,'queued');
+  assert.equal(ambiguous.own[0].reply,undefined);
+});
+test('five matching requests form one group during focus, a condition stays separate and approval binds exact recipients',t=>{
+  const s=setup(t),entry=id(),timer=id();
+  const value={kind:'task' as const,note:s.secret.note,title:'Outline',goal:'Read',start:{day:'2027-03-01',zone:'UTC',minute:540},
+    priority:1,minutes:30,estimate:60,fixed:false,split:false,reminders:[],needs:[],private:false};
+  s.host.send({...s.host.mutation(),action:'calendar',command:{kind:'set',id:entry,space:s.space,value,index:0,version:0,scope:'series'}});
+  function step(version:number,command:FocusWrite['command']){
+    s.host.send({...s.host.mutation(),id:timer,action:'focus',at:Date.now(),version,command});
+  }
+  step(0,{kind:'start',program:{entry,space:s.space,note:s.secret.note,index:0,entryVersion:1,mode:'pomodoro',
+    goal:value.goal,work:25,short:5,long:15,cycles:2}});
+  for(const d of [s.a,s.b,s.guest(2),s.guest(3),s.guest(4)])s.ask(d);
+  const privateCondition=s.ask(s.guest(5),'Can we have another day if the lab is closed?');
+  assert.equal(privateCondition.own.length,1);
+  assert.equal(s.studio().held,true);
+  assert.deepEqual(s.alerts(),[]);
+  t.mock.timers.tick(25*60_000);
+  step(1,{kind:'advance',progress:'Done',next:'Reply'});
+  assert.equal(s.studio().held,false);
+  const groups=s.studio().groups;
+  assert.equal(groups.length,2);
+  const batch=groups.find(g=>g.questions.length===5)!;
+  assert.equal(new Set(batch.questions.map(q=>q.member)).size,5);
+  assert.equal(s.alerts().filter(x=>x.target===batch.id).length,1);
+  assert.equal(s.alerts().length,2);
+  assert(!JSON.stringify(s.alerts()).includes(exception));
+  const notice=s.alerts().find(x=>x.target===batch.id)!;
+  assert.equal(s.api(s.phone,{kind:'locate',group:notice.target,revision:notice.version}).studio!.id,s.room);
+  assert.throws(()=>s.api(s.b,{kind:'locate',group:notice.target,revision:notice.version}),{code:'unavailable'});
+  const current=()=>s.studio().groups.find(g=>g.id===batch.id)!;
+  s.api(s.host,{kind:'draft',...s.group(batch),answer:'The published date still applies.',source:s.fact.id});
+  assert.equal(s.visit().own[0].reply,undefined);
+  s.api(s.phone,{kind:'approve',...s.group(current())});
+  const old=current();
+  assert.equal(old.state,'approved');
+  assert.equal(s.visit().own[0].reply,undefined);
+  const subset=old.questions.slice(0,4).map(q=>q.id);
+  assert.throws(()=>s.api(s.host,{kind:'send',...s.group(old,subset)}),{code:'changed'});
+  s.api(s.host,{kind:'split',...s.group(old,[old.questions[4].id])});
+  assert.equal(current().state,'draft');
+  assert.throws(()=>s.api(s.host,{kind:'send',...s.group(old)}),{code:'changed'});
+  assert.throws(()=>s.api(s.host,{kind:'send',...s.group(current())}),{code:'changed'});
+  s.api(s.host,{kind:'approve',...s.group(current())});
+  const blocked=old.questions[1].id;
+  assert.match(blocked,/^[0-9a-f-]{36}$/);
+  s.f.db.run(`CREATE TEMP TRIGGER skip_once BEFORE UPDATE OF state ON office_questions
+    WHEN OLD.id='${blocked}' AND NEW.state='answered' BEGIN SELECT RAISE(IGNORE); END`);
+  const first={kind:'send' as const,...s.group(current())};
+  s.api(s.host,first);
+  assert.equal(current().state,'partial');
+  assert.equal(current().questions.filter(q=>q.state==='answered').length,3);
+  const sent=current().questions.filter(q=>q.sent);
+  s.f.db.run('DROP TRIGGER skip_once');
+  s.f.restart();
+  t.mock.timers.tick(8000);
+  s.api(s.host,first);
+  assert.equal(current().state,'partial');
+  s.api(s.phone,{kind:'send',...s.group(current())});
+  assert.equal(current().state,'sent');
+  assert.equal(current().questions.length,4);
+  assert.deepEqual(current().questions.filter(q=>q.id!==blocked),sent);
+  assert.equal(s.visit().own[0].source,s.fact.source);
+  assert.equal(s.visit(s.b).own[0].reply,'The published date still applies.');
+  assert.equal(s.visit(s.guest(4)).own[0].reply,undefined);
+  assert(!JSON.stringify(s.visit()).includes(batch.id));
+  assert(!JSON.stringify(s.visit()).includes(blocked));
+});
+test('pause and replacement rotate access, withdrawal and expiry hide all published data',t=>{
+  const s=setup(t);s.ask();
+  const start=s.studio().groups[0];
+  s.api(s.phone,{kind:'draft',...s.group(start),answer:'A private proposal.'});
+  s.api(s.host,{kind:'approve',...s.group(s.studio().groups[0])});
+  const approved=s.studio().groups[0];
+  const paused=s.api(s.host,{kind:'pause',...s.writer()}).studio!;
+  assert.equal(paused.state,'paused');assert(!paused.code);
+  assert.throws(()=>s.visit(),{code:'unavailable'});
+  assert.throws(()=>s.api(s.phone,{kind:'send',...s.group(approved)}),{code:'changed'});
+  const next=s.publish(paused.version);
+  assert.notEqual(next.code,s.code);
+  assert.throws(()=>s.ask(),{code:'unavailable'});
+  assert.equal(s.visit(s.a,next.code).own.length,0);
+  t.mock.timers.tick(11*day);
+  const visitor=s.guest(9);
+  assert.throws(()=>s.visit(visitor,next.code),{code:'unavailable'});
+  const fresh=s.api(s.f.device('iPhone'),{kind:'studio',room:s.room}).studio!;
+  assert.equal(fresh.state,'expired');
+  const last=s.api(s.f.device('iPad'),{kind:'revoke',...s.writer(fresh.version)}).studio!;
+  assert(!last.board&&!last.code&&!last.groups.length);
+  assert.equal(last.state,'revoked');
+  assert(!s.f.db.one('SELECT 1 FROM office_questions WHERE room=?',s.room));
+});
+test('moderation invalidates approval, size and rate controls leave a path to retry and delete',t=>{
+  const s=setup(t);
+  const question=s.ask().own[0];
+  const actor=()=>s.studio().members[0];
+  const change=(choice:'block'|'unblock'|'mute'|'unmute'|'report'|'clear')=>s.api(s.phone,{
+    kind:'moderate',...s.writer(),member:actor().id,base:actor().version,choice});
+  assert.equal(s.alerts().length,1);
+  change('mute');assert.equal(s.alerts().length,0);
+  change('unmute');assert.equal(s.alerts().length,1);
+  change('report');assert(actor().reported);
+  change('clear');assert(!actor().reported);
+  const group=()=>s.studio().groups[0];
+  s.api(s.phone,{kind:'draft',...s.group(group()),answer:'Please speak to me.'});
+  s.api(s.host,{kind:'approve',...s.group(group())});
+  const old=group();
+  change('block');
+  assert.throws(()=>s.visit(),{code:'unavailable'});
+  assert.throws(()=>s.api(s.phone,{kind:'send',...s.group(old)}),{code:'changed'});
+  change('unblock');assert.equal(s.visit().own.length,1);
+  s.api(s.a,{kind:'flag',question:question.id,operation:id(),edition:s.edition,code:s.code});
+  assert(group().questions[0].flag);
+  assert(!officeRequest.safeParse({action:'office',owner:s.a.owner,command:{kind:'ask',question:'x'.repeat(1601),
+    operation:id(),personal:false,edition:s.edition,code:s.code,days:1}}).success);
+  for(let i=0;i<4;i++)s.ask(s.a,'Need clarification '+i);
+  const retry=id();
+  assert.throws(()=>s.ask(s.a,'Check again',false,7,retry),{code:'rate'});
+  assert.equal(s.visit().own.length,5);
+  t.mock.timers.tick(61_000);
+  assert.equal(s.ask(s.a,'Check again',false,7,retry).own.length,6);
+  s.api(s.a,{kind:'forget',question:question.id,operation:id(),edition:s.edition,code:s.code});
+  assert(!s.visit().own.some(q=>q.id===question.id));
+  const other=s.visit().own[0].id;
+  s.api(s.host,{kind:'remove',question:other,...s.writer()});
+  assert(!s.visit().own.some(q=>q.id===other));
+});
+test('shorter retention, account deletion and archiving cannot leave live guest links or recipients',t=>{
+  const s=setup(t);
+  s.ask(s.a,exception,false,1);s.ask(s.b,exception,false,30);
+  t.mock.timers.tick(day+1);
+  assert.equal(s.visit().own.length,0);
+  assert.equal(s.studio().groups[0].questions.length,1);
+  assert.equal(s.visit(s.b).own[0].expires,s.first.expires-3*day);
+  s.f.db.atomic(()=>leaveOffice(s.f.db,s.b.owner));
+  assert.deepEqual(s.studio().groups,[]);
+  s.host.archive(s.space);
+  assert.throws(()=>s.visit(),{code:'unavailable'});
+  assert.throws(()=>s.studio(),{code:'unavailable'});
+});
